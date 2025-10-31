@@ -1,0 +1,166 @@
+<!-- TASK 1 & 2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM PROJECT</title>
+    <style>
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            margin: 20px;
+            background: #f9f9f9;
+        }
+        nav {
+            background: teal;
+            padding: 10px;
+            display: flex;
+            justify-content: center;
+        }
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        nav a:hover {
+            text-decoration: underline;
+        }
+        section {
+            display: none;
+            background: #fff;
+            padding: 20px;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        section.active {
+            display: block;
+        }
+        h2 {
+            color: #333;
+        }
+        input {
+            margin: 5px;
+            padding: 5px;
+            width: 60px;
+        }
+        button {
+            margin: 5px;
+            padding: 8px 12px;
+            border: none;
+            background: teal;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkcyan;            
+        }
+        p {
+            font-weight: bold;
+            color: darkblue;
+        } 
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            background: #eef;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a data-target="grade">Grade Calculator</a>
+        <a data-target="employee">Employee Manager</a>
+    </nav>
+    <section id="grade" class="active">
+        <h2>Grade Calculator</h2>
+        <div>
+            <input type="number" id="mark1" placeholder="Mark 1">
+            <input type="number" id="mark2" placeholder="Mark 2">
+            <input type="number" id="mark3" placeholder="Mark 3">
+            <input type="number" id="mark4" placeholder="Mark 4">
+            <input type="number" id="mark5" placeholder="Mark 5">
+        </div>
+        <button id="calcBtn">Calculate Grade</button>
+        <p id="gradeResult" class="result"></p>
+    </section>
+    <section id="employee">
+        <h2>Employee Manager</h2>
+        <div>
+            <button id="showNames">Show Names</button>
+            <button id="filterSalary">Filter Salary &gt; 40,000</button>
+            <button id="totalSalary">Total Salary Expense</button>
+        </div>
+        <p id="empResult" class="result"></p>
+    </section>
+
+    <script>
+        const links = document.querySelectorAll('nav a');
+        const sections = document.querySelectorAll('section');
+
+        links.forEach( link => {
+            link.addEventListener('click', () => {
+                let target = link.getAttribute('data-target');
+
+                sections.forEach(sec => {
+                    sec.classList.remove('active');
+                });
+                document.getElementById(target).classList.add('active');
+               });
+        });
+
+        function calculateAverage(marks) {
+            let total = marks.reduce((sum, val) => sum+val, 0);
+            return total/marks.length;
+        }
+        function assignGrade(avg) {
+            if (avg>= 90) return "A";
+            else if (avg>=75) return "B";
+            else if (avg>=50) return "C";
+            else return "F";
+        }
+
+        document.getElementById('calcBtn').addEventListener('click', () => {
+            let marks = [];
+            for (let i = 1; i <= 5; i++) {
+                let val = parseFloat(document.getElementById('mark' + i).value) || 0; 
+                marks.push(val);
+            }
+        let avg = calculateAverage(marks);
+        let grade = assignGrade(avg);
+
+        document.getElementById('gradeResult').textContent = 
+        `Average: ${avg.toFixed(2)} -> Grade: ${grade}`;
+        });
+
+        const employees = [
+            {name: 'Alice', age: 25, salary:35000},
+            {name: 'Anna', age: 30, salary:45000},
+            {name: 'Charlie', age: 28, salary:50000},
+            {name: 'Diana', age: 35, salary:60000},
+        ];
+
+        document.getElementById("showNames").addEventListener("click", () => {
+            let names = employees.map(emp => emp.name);
+            document.getElementById("empResult").textContent = `Employees: ${names.join(", ")}`; 
+        });
+
+        document.getElementById("filterSalary").addEventListener("click", () => {
+            let highEarners = employees.filter(({salary}) => salary>40000);
+            let names = highEarners.map(({name}) => name);
+            document.getElementById("empResult").textContent = 
+            `High Earners: ${names.join(", ")}`;
+        });
+
+        document.getElementById("totalSalary").addEventListener("click", () => {
+            let total = employees.reduce((sum, {salary}) => sum+salary, 0);
+            document.getElementById("empResult").textContent =
+            `Total Salary Expense: ₹${total}`;
+        });
+    </script>
+</body>
+</html> 
+

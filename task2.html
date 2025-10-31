@@ -1,0 +1,49 @@
+<!-- TASK 2 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Employee Manager</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <section id="employee">
+    <h2>Employee Manager</h2>
+    <div>
+      <button id="showNames">Show Names</button>
+      <button id="filterSalary">Filter Salary &gt; 40,000</button>
+      <button id="totalSalary">Total Salary Expense</button>
+    </div>
+    <p id="empResult" class="result"></p>
+  </section>
+
+  <script>
+    const employees = [
+      { name: 'Alice', age: 25, salary: 35000 },
+      { name: 'Anna', age: 30, salary: 45000 },
+      { name: 'Charlie', age: 28, salary: 50000 },
+      { name: 'Diana', age: 35, salary: 60000 },
+    ];
+
+    document.getElementById("showNames").addEventListener("click", () => {
+      const names = employees.map(emp => emp.name);
+      document.getElementById("empResult").textContent =
+        `Employees: ${names.join(", ")}`;
+    });
+
+    document.getElementById("filterSalary").addEventListener("click", () => {
+      const highEarners = employees.filter(({ salary }) => salary > 40000);
+      const names = highEarners.map(({ name }) => name);
+      document.getElementById("empResult").textContent =
+        `High Earners: ${names.join(", ")}`;
+    });
+
+    document.getElementById("totalSalary").addEventListener("click", () => {
+      const total = employees.reduce((sum, { salary }) => sum + salary, 0);
+      document.getElementById("empResult").textContent =
+        `Total Salary Expense: ₹${total}`;
+    });
+  </script>
+</body>
+</html>

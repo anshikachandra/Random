@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        const style = document.createElement("style");
+        style.textContent = `
+        body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        background: #f9f9f9;
+        }
+        nav {
+        background: teal;
+        padding: 10px;
+        display: flex;
+        justify-content: center;
+        }
+        nav a {
+        color: white;
+        margin: 0 15px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+        }
+        nav a:hover {
+        text-decoration: underline;
+        }
+        section {
+        display: none;
+        background: #fff;
+        padding: 20px;
+        margin: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        section.active {
+        display: block;
+        }
+        input {
+        margin: 5px;
+        padding: 5px;
+        width: 60px;
+        }
+        button {
+        margin: 5px;
+        padding: 8px 12px;
+        border: none;
+        background: teal;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+        }
+        button:hover {
+        background: darkcyan;
+        }
+        .result {
+        margin-top: 10px;
+        padding: 10px;
+        background: #eef;
+        border-radius: 5px;
+        font-weight: bold;
+        color: darkblue;
+        }
+        `;
+        document.head.appendChild(style);
+
+        const nav = document.createElement('nav');
+        const link1 = document.createElement('a');
+        link1.textContent = 'Grade Calculator';
+        link1.dataset.target = 'grade';
+        
+        const link2 = document.createElement('a');
+        link2.textContent = 'Employee Manager';
+        link2.dataset.target = 'employee';
+
+        nav.appendChild(link1);
+        nav.appendChild(link2);
+        document.body.appendChild(nav);
+
+        const gradeSection = document.createElement('section');
+        gradeSection.id = 'grade';
+        gradeSection.classList.add('active');
+
+        const h2Grade = document.createElement('h2');
+        h2Grade.textContent = 'Grade Calculator';
+        gradeSection.appendChild(h2Grade);
+
+        const inputContainer = document.createElement('div');
+        for (let i = 1; i <= 5; i++) {
+            const inp = document.createElement('input')
+            inp.type = 'number';
+            inp.id = 'mark'+i;
+            inputContainer.appendChild(inp);
+        }
+        gradeSection.appendChild(inputContainer);
+
+        const calcBtn = document.createElement('button');
+        calcBtn.id = 'calcBtn';
+        calcBtn.textContent = 'Calculate Grade';
+        gradeSection.appendChild(calcBtn);
+
+        const gradeResult = document.createElement('p');
+        gradeResult.id = 'gradeResult';
+        gradeResult.classList.add('result');
+        gradeSection.appendChild(gradeResult);
+
+        document.body.appendChild(gradeSection);
+
+
+
+        const empSection = document.createElement('section');
+        empSection.id = 'employee';
+
+        const h2Emp = document.createElement('h2');
+        h2Emp.textContent = 'Employee Manager';
+        empSection.appendChild(h2Emp);
+
+        const btnContainer = document.createElement('div');
+
+        const showNamesBtn = document.createElement('button');
+        showNamesBtn.id = 'showNames';
+        showNamesBtn.textContent = 'Show Names';
+        btnContainer.appendChild(showNamesBtn);
+
+        const filterBtn = document.createElement('button');
+        filterBtn.id = 'filterSalary';
+        filterBtn.textContent = 'Filter Salary > 40,000';
+        btnContainer.appendChild(filterBtn);
+
+        const totalBtn = document.createElement('button');
+        totalBtn.id = 'totalSalary';
+        totalBtn.textContent = 'Total Salary Expense';
+        btnContainer.appendChild(totalBtn);
+        
+        empSection.appendChild(btnContainer);
+
+        const empResult = document.createElement('p');
+        empResult.id = 'empResult';
+        empResult.classList.add('result');
+        empSection.appendChild(empResult);
+
+        document.body.appendChild(empSection);
+
+        const links = nav.querySelectorAll("a");
+        const sections = document.querySelectorAll("section");
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                let target = link.dataset.target;
+                sections.forEach(sec => sec.classList.remove('active'));
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+
+        function calculateAverage(marks) {
+            let total = marks.reduce((sum, val) => sum+val, 0);
+            return total/marks.length;
+        }
+
+        function assignGrade(avg) {
+            if (avg>=90) return 'A';
+            else if (avg>=75) return 'B';
+            else if (avg>=50) return 'C';
+            else return 'F';
+        }
+
+        calcBtn.addEventListener('click', () => {
+            let marks = [];
+            for (let i = 1; i <= 5; i++) {
+                let val = parseFloat(document.getElementById('mark'+i).value) || 0;
+                marks.push(val);
+            }
+            let avg = calculateAverage(marks);
+            let grade = assignGrade(avg);
+            gradeResult.textContent = `Average: ${avg.toFixed(2)} -> Grade: ${grade}`;
+        });
+
+        const employees = [
+            {name: 'Alice', age:25, salary: 35000},
+            {name: 'Charlie', age:30, salary: 40000},
+            {name: 'Bob', age:28, salary: 45000},
+            {name: 'Anna', age:22, salary: 50000},
+        ];
+
+        showNamesBtn.addEventListener('click', () => {
+            let names = employees.map(emp => emp.name);
+            empResult.textContent = `Employees: ${names.join(", ")}`;
+        });
+
+        filterBtn.addEventListener('click', () => {
+            let highEarners = employees.filter(({salary}) => salary > 40000);
+            let names = highEarners.map(({name}) => name);
+            empResult.textContent = `High Earners: ${names.join(", ")}`;
+        });
+
+        totalBtn.addEventListener('click', () => {
+            let total = employees.reduce((sum, {salary}) => sum+salary, 0);
+            empResult.textContent = `Total Salary Expense: ${total}`;
+        });
+
+    </script>
+</body>
+</html>

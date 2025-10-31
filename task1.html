@@ -1,0 +1,52 @@
+<!-- TASK 1 -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grade Calculator</title>
+  <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+  <section id="grade" class="active">
+    <h2>Grade Calculator</h2>
+    <div>
+      <input type="number" id="mark1" placeholder="Mark 1">
+      <input type="number" id="mark2" placeholder="Mark 2">
+      <input type="number" id="mark3" placeholder="Mark 3">
+      <input type="number" id="mark4" placeholder="Mark 4">
+      <input type="number" id="mark5" placeholder="Mark 5">
+    </div>
+    <button id="calcBtn">Calculate Grade</button>
+    <p id="gradeResult" class="result"></p>
+  </section>
+
+  <script>
+    function calculateAverage(marks) {
+      let total = marks.reduce((sum, val) => sum + val, 0);
+      return total / marks.length;
+    }
+
+    function assignGrade(avg) {
+      if (avg >= 90) return "A";
+      else if (avg >= 75) return "B";
+      else if (avg >= 50) return "C";
+      else return "F";
+    }
+
+    document.getElementById("calcBtn").addEventListener("click", () => {
+      let marks = [];
+      for (let i = 1; i <= 5; i++) {
+        let val = parseFloat(document.getElementById("mark" + i).value) || 0;
+        marks.push(val);
+      }
+
+      let avg = calculateAverage(marks);
+      let grade = assignGrade(avg);
+
+      document.getElementById("gradeResult").textContent =
+        `Average: ${avg.toFixed(2)} → Grade: ${grade}`;
+    });
+  </script>
+</body>
+</html>
